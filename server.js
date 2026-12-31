@@ -2,12 +2,14 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import pgclient from "./db.js";
+import categoryRoutes from "./routes/categoryroutes.js";
 
 const app = express();
 dotenv.config();
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/categories", categoryRoutes);
 
 const PORT = process.env.PORT;
 
